@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Siddhi</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* COMMON PAGE */
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.page.active {
+  display: block;
+}
+
+/* BUTTONS */
+button {
+  padding: 16px 36px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 20px;
+}
+
+.start-btn {
+  background: white;
+  color: #6a0dad;
+  font-weight: bold;
+}
+
+.yes-btn {
+  background: #ff4d88;
+  color: white;
+}
+
+.no-btn {
+  background: #ccc;
+  position: relative;
+}
+
+/* PAGE STYLES */
+#page1 {
+  background: linear-gradient(135deg, #6a0dad, #c77dff);
+  color: white;
+}
+
+#page2 {
+  background: linear-gradient(135deg, #ffe0f0, #f3c6ff);
+  color: #4b006e;
+}
+
+#page3 {
+  background: linear-gradient(180deg, #ff66b2, #b366ff);
+  color: white;
+}
+
+#page4 {
+  background: #ffe6f0;
+  color: #800040;
+}
+
+/* IMAGES */
+.hero-img {
+  width: 250px;
+  border-radius: 20px;
+  margin: 20px;
+}
+
+.gallery img {
+  width: 220px;
+  margin: 15px;
+  border-radius: 20px;
+}
+
+/* LETTER */
+.letter {
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  font-size: 20px;
+  line-height: 1.7;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7c1fa79b9a.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <h1>Hey Siddhi</h1>
+  <p>This is something special just for you</p>
+
+  <img class="hero-img" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+
+  <br>
+  <button class="start-btn" onclick="startSite()">
+    If you are Kaushik’s girlfriend click here
+  </button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <h1>Will you be my Valentine, Siddhi?</h1>
+
+  <img class="hero-img" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+
+  <br>
+  <button id="yesBtn" class="yes-btn" onclick="go(3)">YES</button>
+  <button id="noBtn" class="no-btn" onmouseover="runAway()">NO</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <h1>She said YES!</h1>
+  <p>This makes me the happiest</p>
+
+  <div class="gallery">
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+    <img src="https://media.giphy.com/media/l4FGpPki5v2Bcd6Ss/giphy.gif">
+    <img src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif">
+  </div>
+
+  <button class="start-btn" onclick="go(4)">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+  <div class="letter">
+    <h1>My Dearest Siddhi</h1>
+
+    <p>
+      From the moment you entered my life, everything started to feel warmer and brighter.
+      You are my happiness, my comfort, and the most beautiful part of my days.
+    </p>
+
+    <p>
+      Siddhi, I promise to care for you, respect you, and love you with all my heart.
+      No matter what happens, I want to walk through life with you by my side.
+    </p>
+
+    <p>
+      Thank you for being you and for choosing me.
+      Happy Valentine’s Day, my love.
+    </p>
+
+    <h2>With all my love,<br>Kaushik</h2>
+
+    <img class="hero-img" src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif">
+
+    <br>
+    <button class="start-btn" onclick="shareLove()">
+      Send this to your boyfriend
+    </button>
+
+    <p>
+      Now send him “I love you” and go kiss him tomorrow.
+    </p>
+  </div>
+</div>
+
+<script>
+function startSite() {
+  document.getElementById("music").play().catch(()=>{});
+  go(2);
+}
+
+function go(n) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("page" + n).classList.add("active");
+}
+
+function runAway() {
+  const b = document.getElementById("noBtn");
+  b.style.left = Math.random() * 200 - 100 + "px";
+  b.style.top = Math.random() * 200 - 100 + "px";
+}
+
+function shareLove() {
+  window.open(
+    "https://wa.me/?text=" +
+    encodeURIComponent("I love you ❤️ Happy Valentine’s Day 💕"),
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>
